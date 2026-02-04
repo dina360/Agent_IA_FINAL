@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGID - Carte Interactive & Optimisation</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/map.css">
+    <link rel="stylesheet" href="./css/optimization-styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AGID</h1>
+                    <span>Carte Interactive & Optimisation</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="header-nav">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-th-large"></i>
+                Dashboard
+            </a>
+            <button class="nav-btn active">
+                <i class="fas fa-map-marked-alt"></i>
+                Carte Interactive
+            </button>
+             <a href="fleet.html" class="nav-btn">
+        <i class="fas fa-truck"></i>
+        Flotte & Tournées
+    </a>
+            <a href="predictions.html" class="nav-btn">
+                <i class="fas fa-brain"></i>
+                Prédictions IA
+            </a>
+        </nav>
+        
+        <div class="header-right">
+            <div class="datetime">
+                <i class="far fa-clock"></i>
+                <span id="datetime">-</span>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <i class="fas fa-circle"></i>
+                <span>Connecté</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+        <!-- SIDEBAR GAUCHE -->
+        <aside class="sidebar-left">
+            <!-- Stats rapides -->
+            <div class="quick-stats">
+                <div class="stat-mini">
+                    <i class="fas fa-trash-alt"></i>
+                    <div class="stat-mini-content">
+                        <div class="stat-mini-value" id="totalBinsMap">0</div>
+                        <div class="stat-mini-label">Poubelles</div>
+                    </div>
+                </div>
+                <div class="stat-mini stat-critical">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <div class="stat-mini-content">
+                        <div class="stat-mini-value" id="criticalBinsMap">0</div>
+                        <div class="stat-mini-label">Critiques</div>
+                    </div>
+                </div>
+                <div class="stat-mini stat-selected">
+                    <i class="fas fa-check-square"></i>
+                    <div class="stat-mini-content">
+                        <div class="stat-mini-value" id="selectedBinsCount">0</div>
+                        <div class="stat-mini-label">Sélectionnées</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtres -->
+            <div class="filters-panel">
+                <h3><i class="fas fa-filter"></i> Filtres</h3>
+                
+                <div class="filter-group">
+                    <label>État de remplissage</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Toutes</button>
+                        <button class="filter-btn" data-filter="critical">Critiques</button>
+                        <button class="filter-btn" data-filter="warning">Alertes</button>
+                        <button class="filter-btn" data-filter="normal">Normales</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Zone</label>
+                    <select id="zoneFilter" class="filter-select">
+                        <option value="">Toutes les zones</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Type de déchet</label>
+                    <select id="wasteTypeFilter" class="filter-select">
+                        <option value="">Tous les types</option>
+                        <option value="Organique">🌱 Organique</option>
+                        <option value="Recyclable">♻️ Recyclable</option>
+                        <option value="Non-recyclable">⛔ Non-recyclable</option>
+                        <option value="Verre">🍾 Verre</option>
+                        <option value="Plastique">🛢️ Plastique</option>
+                        <option value="Composite">🔀 Composite</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" id="showAnomaliesOnly">
+                        Afficher uniquement les anomalies
+                    </label>
+                </div>
+
+                <button class="btn-reset" id="resetFilters">
+                    <i class="fas fa-redo"></i> Réinitialiser
+                </button>
+            </div>
+
+            <!-- Sélection -->
+            <div class="selected-panel">
+                <div class="selected-header">
+                    <h3><i class="fas fa-check-circle"></i> Collecte prioritaire</h3>
+                    <button class="btn-clear-selection" id="clearSelection">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="selected-list" id="selectedList">
+                    <div class="empty-selection">
+                        <i class="fas fa-mouse-pointer"></i>
+                        <p>Cliquez sur les poubelles pour les ajouter</p>
+                    </div>
+                </div>
+
+                <div class="selected-actions">
+                    <button class="btn-primary" id="optimizeRoute" disabled>
+                        <i class="fas fa-route"></i> Optimiser
+                    </button>
+                    <button class="btn-secondary" id="exportSelection" disabled>
+                        <i class="fas fa-download"></i> Exporter
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CARTE -->
+        <section class="map-section">
+            <div class="map-controls">
+                <div class="map-controls-left">
+                    <button class="control-btn" id="toggleHeatmap">
+                        <i class="fas fa-fire"></i> Heatmap
+                    </button>
+                    <button class="control-btn" id="toggleClustering">
+                        <i class="fas fa-layer-group"></i> Clustering
+                    </button>
+                    <button class="control-btn active" id="toggleAutoRefresh">
+                        <i class="fas fa-sync-alt"></i> Auto (15s)
+                    </button>
+                </div>
+                
+                <div class="map-controls-right">
+                    <button class="control-btn" id="fitBounds">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                    </button>
+                    <button class="control-btn" id="toggleFullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="map" class="map-container"></div>
+
+            <div class="map-legend">
+                <h4><i class="fas fa-info-circle"></i> Légende</h4>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background: #4CAF50;"></span>
+                        <span>Normal (&lt;50%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background: #2196F3;"></span>
+                        <span>Modéré (50-69%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background: #FF9800;"></span>
+                        <span>Alerte (70-89%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background: #f44336;"></span>
+                        <span>Critique (≥90%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker anomaly"></span>
+                        <span>⚠️ Anomalie</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIDEBAR DROITE -->
+        <aside class="sidebar-right" id="sidebarRight">
+            <div class="sidebar-right-header">
+                <h3><i class="fas fa-info-circle"></i> Détails</h3>
+                <button class="btn-close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-right-content" id="binDetailsContent">
+                <div class="empty-details">
+                    <i class="fas fa-hand-pointer"></i>
+                    <p>Cliquez sur une poubelle pour voir les détails</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- MODAL OPTIMISATION -->
+    <div class="modal" id="optimizationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-route"></i> Optimisation de la tournée</h3>
+                <button class="modal-close" id="closeOptimizationModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body" id="optimizationResults"></div>
+            
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="./js/websocket.js"></script>
+    <script src="./js/map-optimizer.js"></script>
+    <script src="./js/map.js"></script>
+</body>
+</html>

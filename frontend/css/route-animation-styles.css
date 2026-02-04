@@ -1,0 +1,96 @@
+/* ═══════════════════════════════════════════════════════════════
+ * STYLES POUR ANIMATION DE ROUTE
+ * ═══════════════════════════════════════════════════════════════ */
+
+/* Marqueur camion animé */
+.animated-truck-marker {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.truck-icon {
+    font-size: 32px;
+    animation: truck-bounce 0.5s ease-in-out infinite;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+@keyframes truck-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Highlight étape active dans timeline */
+.timeline-step {
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.timeline-step.active-step {
+    background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%) !important;
+    transform: scale(1.02);
+    box-shadow: 0 8px 24px rgba(76, 175, 80, 0.4);
+    border-left: 4px solid #2E7D32;
+}
+
+.timeline-step.active-step * {
+    color: white !important;
+}
+
+.timeline-step.active-step .step-marker {
+    background: white;
+    color: #4CAF50;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    animation: pulse-marker 1s ease-in-out infinite;
+}
+
+@keyframes pulse-marker {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Bouton animer */
+.btn-animate {
+    background: linear-gradient(135deg, #FF9800 0%, #FB8C00 100%);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-left: 12px;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+}
+
+.btn-animate:hover {
+    background: linear-gradient(135deg, #FB8C00 0%, #F57C00 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+}
+
+.btn-animate i {
+    margin-right: 6px;
+}
+
+/* Marqueur numéro de route amélioré */
+.route-number-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.route-number {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.4);
+    border: 3px solid white;
+}

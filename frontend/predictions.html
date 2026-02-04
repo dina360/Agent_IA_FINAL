@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGID - Prédictions & Simulations</title>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/predictions.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AGID</h1>
+                    <span>Prédictions & Simulations IA</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="header-nav">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-th-large"></i>
+                Dashboard
+            </a>
+            <a href="map.html" class="nav-btn">
+                <i class="fas fa-map-marked-alt"></i>
+                Carte Interactive
+            </a>
+            <a href="fleet.html" class="nav-btn">
+                <i class="fas fa-truck"></i>
+                Flotte & Tournées
+            </a>
+            <button class="nav-btn active">
+                <i class="fas fa-brain"></i>
+                Prédictions IA
+            </button>
+        </nav>
+        
+        <div class="header-right">
+            <div class="datetime">
+                <i class="far fa-clock"></i>
+                <span id="datetime">-</span>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <i class="fas fa-circle"></i>
+                <span>Connecté</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+        
+        <!-- KPI ROW -->
+        <section class="kpi-row">
+            <div class="kpi-card kpi-ai">
+                <div class="kpi-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="modelAccuracy">94.2%</div>
+                    <div class="kpi-label">Précision modèle</div>
+                </div>
+            </div>
+            
+            <div class="kpi-card kpi-warning">
+                <div class="kpi-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="predictedCritical">0</div>
+                    <div class="kpi-label">Débordements prédits (24h)</div>
+                </div>
+            </div>
+            
+            <div class="kpi-card kpi-success">
+                <div class="kpi-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="strategyOptimization">0%</div>
+                    <div class="kpi-label">Optimisation possible</div>
+                </div>
+            </div>
+            
+            <div class="kpi-card kpi-info">
+                <div class="kpi-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="predictionHorizon">7j</div>
+                    <div class="kpi-label">Horizon de prédiction</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION PRÉDICTIONS -->
+        <section class="predictions-section">
+            <div class="section-header">
+                <h2><i class="fas fa-crystal-ball"></i> Prédictions IA - Remplissage Futur</h2>
+                <div class="section-controls">
+                    <select id="predictionHorizonSelect" class="control-select">
+                        <option value="24">24 heures</option>
+                        <option value="48">48 heures</option>
+                        <option value="168" selected>7 jours</option>
+                    </select>
+                    <button class="btn-refresh" id="btnRefreshPredictions">
+                        <i class="fas fa-sync-alt"></i> Actualiser
+                    </button>
+                </div>
+            </div>
+
+            <div class="predictions-grid">
+                <!-- GRAPHIQUE PRINCIPAL -->
+                <div class="prediction-card main-chart-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-area"></i> Évolution Prévue - Moyenne Ville</h3>
+                        <span class="badge badge-ai">Machine Learning</span>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="predictionMainChart"></canvas>
+                    </div>
+                    <div class="card-footer">
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #3B82F6;"></span>
+                                <span>Données réelles</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #EF4444;"></span>
+                                <span>Prédictions IA</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #10B981;"></span>
+                                <span>Intervalle confiance (±5%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZONES À RISQUE -->
+                <div class="prediction-card zones-risk-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-map-marker-alt"></i> Zones à Risque</h3>
+                        <span class="badge badge-danger" id="zonesRiskCount">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="zones-risk-list" id="zonesRiskList">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Analyse en cours...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- POUBELLES CRITIQUES PRÉDITES -->
+            <div class="critical-bins-section">
+                <div class="card-header">
+                    <h3><i class="fas fa-exclamation-circle"></i> Poubelles Critiques Prédites (Prochain Débordement)</h3>
+                    <span class="badge badge-warning" id="criticalBinsCount">0</span>
+                </div>
+                <div class="critical-bins-grid" id="criticalBinsGrid">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <!-- EXPLICATIONS IA -->
+            <div class="ai-explanation-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-lightbulb"></i> Explication des Prédictions</h3>
+                </div>
+                <div class="card-body">
+                    <div class="explanation-content" id="predictionExplanation">
+                        <p class="loading-text">Génération de l'explication IA...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION SIMULATIONS -->
+        <section class="simulations-section">
+            <div class="section-header">
+                <h2><i class="fas fa-flask"></i> Simulations de Stratégies</h2>
+                <button class="btn-primary" id="btnRunSimulation">
+                    <i class="fas fa-play"></i> Lancer Simulation
+                </button>
+            </div>
+
+            <div class="simulation-controls">
+                <div class="control-group">
+                    <label><i class="fas fa-calendar"></i> Période de simulation</label>
+                    <select id="simulationPeriod" class="control-select">
+                        <option value="1">1 jour</option>
+                        <option value="3">3 jours</option>
+                        <option value="7" selected>7 jours</option>
+                        <option value="30">30 jours</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label><i class="fas fa-sliders-h"></i> Seuil de collecte</label>
+                    <select id="simulationThreshold" class="control-select">
+                        <option value="70">≥ 70%</option>
+                        <option value="80" selected>≥ 80%</option>
+                        <option value="90">≥ 90%</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label><i class="fas fa-info-circle"></i> Scénario contexte</label>
+                    <select id="simulationContext" class="control-select">
+                        <option value="normal" selected>Normal</option>
+                        <option value="holiday">Jour férié (+30% déchet)</option>
+                        <option value="event">Événement (+50% déchet)</option>
+                        <option value="rain">Pluie (vitesse -20%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- RÉSULTATS SIMULATIONS -->
+            <div class="strategies-comparison" id="strategiesComparison">
+                <div class="empty-state">
+                    <i class="fas fa-flask"></i>
+                    <p>Cliquez sur "Lancer Simulation" pour comparer les stratégies</p>
+                </div>
+            </div>
+
+            <!-- GRAPHIQUES COMPARAISON -->
+            <div class="comparison-charts" id="comparisonCharts" style="display: none;">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h4><i class="fas fa-euro-sign"></i> Comparaison Coûts</h4>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="costComparisonChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h4><i class="fas fa-leaf"></i> Comparaison CO₂</h4>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="co2ComparisonChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h4><i class="fas fa-chart-bar"></i> Efficacité Globale</h4>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECOMMANDATION IA -->
+            <div class="ai-recommendation-card" id="aiRecommendation" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-star"></i> Recommandation IA</h3>
+                    <span class="badge badge-success">Stratégie Optimale</span>
+                </div>
+                <div class="card-body">
+                    <div class="recommendation-content" id="recommendationContent">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DÉTAILS POUBELLE -->
+    <div class="modal" id="binDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-trash-alt"></i> Détails Prédiction</h3>
+                <button class="modal-close" id="closeBinModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="binModalContent">
+                <!-- Généré dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="./js/websocket.js"></script>
+    <script src="./js/predictions.js"></script>
+</body>
+</html>

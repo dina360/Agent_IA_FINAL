@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, initial-scale=1.0">
+    <title>AGID - Gestion Intelligente des Déchets</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AGID</h1>
+                    <span>Gestion Intelligente des Déchets</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="header-nav">
+            <button class="nav-btn active">
+                <i class="fas fa-th-large"></i>
+                Tableau de bord
+            </button>
+            <a href="map.html" class="nav-btn">
+                <i class="fas fa-map-marked-alt"></i>
+                Carte Interactive
+            </a>
+            
+             <a href="fleet.html" class="nav-btn">
+        <i class="fas fa-truck"></i>
+        Flotte & Tournées
+    </a>
+            <a href="predictions.html" class="nav-btn">
+                <i class="fas fa-brain"></i>
+                Prédictions IA
+            </a>
+        </nav>
+        
+        <div class="header-right">
+            <div class="datetime">
+                <i class="far fa-clock"></i>
+                <span id="datetime">28 janv. 2026, 00:36:18</span>
+            </div>
+            <button class="connect-btn">
+                <i class="fas fa-user"></i>
+                Connecté
+            </button>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+        <!-- TOP KPI CARDS -->
+        <section class="kpi-row">
+            <div class="kpi-card kpi-green">
+                <div class="kpi-icon">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="totalBins">20</div>
+                    <div class="kpi-label">Poubelles totales</div>
+                </div>
+            </div>
+            
+            <div class="kpi-card kpi-warning">
+                <div class="kpi-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="criticalBins">12</div>
+                    <div class="kpi-label">Poubelles critiques</div>
+                </div>
+            </div>
+            
+            <div class="kpi-card kpi-success">
+                <div class="kpi-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="trucksActive">12</div>
+                    <div class="kpi-label">Camions actifs</div>
+                </div>
+            </div>
+            
+            <div class="kpi-card kpi-info">
+                <div class="kpi-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="co2Saved">6 kg</div>
+                    <div class="kpi-label">CO₂ économisé</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN LAYOUT: ALERTS LEFT + MAP RIGHT -->
+        <section class="content-row">
+            <!-- LEFT COLUMN -->
+            <div class="left-column">
+                <!-- ALERTS PANEL -->
+                <div class="panel alerts-panel">
+                    <div class="panel-header">
+                        <div class="title-group">
+                            <i class="fas fa-bell"></i>
+                            <h3>Alertes en temps réel</h3>
+                        </div>
+                        <span class="badge badge-danger" id="alertsBadge">12</span>
+                    </div>
+                    
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" data-filter="all">
+                            <i class="fas fa-list"></i> Toutes
+                        </button>
+                        <button class="tab-btn" data-filter="critical">
+                            <i class="fas fa-exclamation-circle"></i> Critiques
+                        </button>
+                        <button class="tab-btn" data-filter="warning">
+                            <i class="fas fa-exclamation-triangle"></i> Avertissements
+                        </button>
+                    </div>
+                    
+                    <div class="alerts-list" id="alertsList">
+                        <!-- Alerts dynamiques -->
+                    </div>
+                </div>
+
+                <!-- AI PANEL -->
+                <div class="panel ai-panel">
+                    <div class="panel-header">
+                        <div class="title-group">
+                            <i class="fas fa-brain"></i>
+                            <h3>Décision IA</h3>
+                        </div>
+                        <span class="badge badge-success">Actif</span>
+                    </div>
+                    
+                    <div class="ai-content" id="aiContent">
+                        <div class="loading-state">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Analyse en cours...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN - MAP -->
+            <div class="right-column">
+                <div class="panel map-panel">
+                    <div class="panel-header">
+                        <div class="title-group">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>Carte interactive</h3>
+                        </div>
+                        <div class="map-filters">
+                            <button class="filter-btn active" id="btnAll">
+                                <i class="fas fa-circle" style="color: #4CAF50;"></i> Toutes
+                            </button>
+                            <button class="filter-btn" id="btnCritical">
+                                <i class="fas fa-circle" style="color: #f44336;"></i> Critiques
+                            </button>
+                            <button class="filter-btn" id="btnWarning">
+                                <i class="fas fa-circle" style="color: #ff9800;"></i> Avertissements
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="map" class="map-container"></div>
+                    
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: #4CAF50;"></span>
+                            <span>Normal (&lt;70%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: #ff9800;"></span>
+                            <span>Avertissement (70-89%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: #f44336;"></span>
+                            <span>Critique (≥90%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHARTS ROW -->
+        <section class="charts-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h4>Distribution des niveaux</h4>
+                </div>
+                <div class="chart-body">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Tendances (7 jours)</h4>
+                </div>
+                <div class="chart-body">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Impact environnemental</h4>
+                </div>
+                <div class="chart-body">
+                    <canvas id="environmentChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS ROW -->
+        <section class="stats-row">
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="stat-value" id="optimalRate">30.0%</div>
+                <div class="stat-label">Taux de collecte optimal</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="stat-value" id="greenFleet">50%</div>
+                <div class="stat-label">Flotte verte</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class="fas fa-signal"></i>
+                </div>
+                <div class="stat-value" id="sensorAvailability">100.0%</div>
+                <div class="stat-label">Disponibilité capteurs</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-icon">
+                    <i class="fas fa-euro-sign"></i>
+                </div>
+                <div class="stat-value" id="costSavings">€7</div>
+                <div class="stat-label">Économies quotidiennes</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="./js/websocket.js"></script>
+    <script src="./js/dashboard.js"></script>
+</body>
+</html>

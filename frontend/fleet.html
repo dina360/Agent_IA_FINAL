@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGID - Flotte & Tournées</title>
+    
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/fleet.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AGID</h1>
+                    <span>Flotte & Tournées</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="header-nav">
+            <a href="index.html" class="nav-btn">
+                <i class="fas fa-th-large"></i>
+                Dashboard
+            </a>
+            <a href="map.html" class="nav-btn">
+                <i class="fas fa-map-marked-alt"></i>
+                Carte Interactive
+            </a>
+            <button class="nav-btn active">
+                <i class="fas fa-truck"></i>
+                Flotte & Tournées
+            </button>
+           <a href="predictions.html" class="nav-btn">
+                <i class="fas fa-brain"></i>
+                Prédictions IA
+            </a>
+        </nav>
+        
+        <div class="header-right">
+            <div class="datetime">
+                <i class="far fa-clock"></i>
+                <span id="datetime">-</span>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <i class="fas fa-circle"></i>
+                <span>Connecté</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+        
+        <!-- KPI ROW -->
+        <section class="kpi-row">
+            <div class="kpi-card kpi-fleet">
+                <div class="kpi-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="totalTrucks">0</div>
+                    <div class="kpi-label">Camions totaux</div>
+                </div>
+            </div>
+            
+            <div class="kpi-card kpi-success">
+                <div class="kpi-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="availableTrucks">0</div>
+                    <div class="kpi-label">Disponibles</div>
+                </div>
+            </div>
+            
+            <div class="kpi-card kpi-info">
+                <div class="kpi-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="electricTrucks">0</div>
+                    <div class="kpi-label">Électriques</div>
+                </div>
+            </div>
+            
+            <div class="kpi-card kpi-warning">
+                <div class="kpi-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="kpi-content">
+                    <div class="kpi-value" id="truckIssues">0</div>
+                    <div class="kpi-label">Alertes techniques</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN LAYOUT -->
+        <section class="content-row">
+            
+            <!-- SIDEBAR GAUCHE - SUPERVISION FLOTTE -->
+            <aside class="sidebar-left">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-truck-moving"></i> Supervision Flotte</h3>
+                        <span class="badge badge-success" id="fleetStatus">CSV Actif</span>
+                    </div>
+                    
+                    <div class="fleet-list" id="fleetList">
+                        <!-- Camions chargés dynamiquement -->
+                    </div>
+                </div>
+
+                <!-- SÉLECTION COLLECTE -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-filter"></i> Sélection Collecte</h3>
+                    </div>
+                    
+                    <div class="selection-controls">
+                        <div class="control-group">
+                            <label>Seuil de remplissage</label>
+                            <div class="threshold-buttons">
+                                <button class="threshold-btn" data-threshold="70">≥ 70%</button>
+                                <button class="threshold-btn active" data-threshold="80">≥ 80%</button>
+                                <button class="threshold-btn" data-threshold="90">≥ 90%</button>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label>Zone prioritaire</label>
+                            <select id="zoneSelector" class="filter-select">
+                                <option value="">Toutes les zones</option>
+                            </select>
+                        </div>
+                        
+                        <div class="selection-summary">
+                            <div class="summary-item">
+                                <i class="fas fa-trash-alt"></i>
+                                <div>
+                                    <div class="summary-value" id="binsToCollect">0</div>
+                                    <div class="summary-label">Poubelles</div>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-weight-hanging"></i>
+                                <div>
+                                    <div class="summary-value" id="totalWeight">0 kg</div>
+                                    <div class="summary-label">Poids estimé</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary btn-optimize" id="btnOptimize" disabled>
+                            <i class="fas fa-route"></i> Optimiser la tournée
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CARTE CENTRALE -->
+            <section class="map-section-fleet">
+                <div class="panel map-panel-fleet">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-map"></i> Carte des Tournées</h3>
+                        <div class="map-controls-top">
+                            <button class="control-btn" id="btnShowDepot">
+                                <i class="fas fa-warehouse"></i> Dépôt
+                            </button>
+                            <button class="control-btn" id="btnClearRoute">
+                                <i class="fas fa-eraser"></i> Effacer route
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="mapFleet" class="map-container-fleet"></div>
+                    
+                    <div class="map-legend-fleet">
+                        <div class="legend-item">
+                            <span class="legend-marker" style="background: #4CAF50;"></span>
+                            <span>Camion disponible</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-marker" style="background: #2196F3;"></span>
+                            <span>En route</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-marker" style="background: #FF9800;"></span>
+                            <span>En collecte</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-marker" style="background: #f44336;"></span>
+                            <span>Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SIDEBAR DROITE - OPTIMISATION -->
+            <aside class="sidebar-right-fleet" id="sidebarOptimization">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-brain"></i> Optimisation IA</h3>
+                    </div>
+                    
+                    <div class="optimization-content" id="optimizationContent">
+                        <div class="empty-state">
+                            <i class="fas fa-route"></i>
+                            <p>Cliquez sur "Optimiser" pour générer une tournée intelligente</p>
+                        </div>
+                        
+                    </div>
+                        
+                    
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <!-- MODAL DÉTAILS CAMION -->
+    <div class="modal" id="truckModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-truck"></i> Détails Technique</h3>
+                <button class="modal-close" id="closeTruckModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body" id="truckDetails"></div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="./js/websocket.js"></script>
+    <script src="./js/fleet.js"></script>
+</body>
+</html>

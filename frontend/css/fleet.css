@@ -1,0 +1,1116 @@
+/**
+ * ═══════════════════════════════════════════════════════════════
+ * AGID FLEET - DESIGN PROFESSIONNEL MODERNE
+ * Style: Material Design + Glassmorphism
+ * ✅ Clarté visuelle maximale
+ * ✅ Hiérarchie d'information claire
+ * ✅ Espaces respirants
+ * ✅ Couleurs professionnelles
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+:root {
+    /* Couleurs principales */
+    --fleet-primary: #2563EB;
+    --fleet-success: #10B981;
+    --fleet-warning: #F59E0B;
+    --fleet-danger: #EF4444;
+    --fleet-info: #3B82F6;
+    
+    /* Backgrounds */
+    --fleet-bg-main: #F8FAFC;
+    --fleet-bg-card: #FFFFFF;
+    --fleet-bg-dark: #1E293B;
+    --fleet-bg-darker: #0F172A;
+    
+    /* Textes */
+    --fleet-text-primary: #1E293B;
+    --fleet-text-secondary: #64748B;
+    --fleet-text-light: #94A3B8;
+    
+    /* Bordures */
+    --fleet-border: #E2E8F0;
+    --fleet-border-hover: #CBD5E1;
+    
+    /* Ombres */
+    --fleet-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --fleet-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+    --fleet-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+    --fleet-shadow-hover: 0 8px 24px rgba(37, 99, 235, 0.15);
+}
+
+/* ============================================
+   LAYOUT - Espacement professionnel
+   ============================================ */
+
+.content-row {
+    display: grid;
+    grid-template-columns: 380px 1fr 420px;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 0 4px;
+}
+
+.sidebar-left,
+.sidebar-right-fleet {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.map-section-fleet {
+    min-height: 700px;
+}
+
+/* ============================================
+   PANELS - Design moderne épuré
+   ============================================ */
+
+.panel {
+    background: var(--fleet-bg-card);
+    border-radius: 16px;
+    box-shadow: var(--fleet-shadow-md);
+    overflow: hidden;
+    border: 1px solid var(--fleet-border);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panel:hover {
+    box-shadow: var(--fleet-shadow-lg);
+}
+
+.panel-header {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+}
+
+.panel-header h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: 0.3px;
+}
+
+.panel-header h3 i {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+.badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.badge-success {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: white;
+}
+
+/* ============================================
+   KPI CARDS - Plus visibles
+   ============================================ */
+
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.kpi-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--fleet-shadow-md);
+    border: 1px solid var(--fleet-border);
+    transition: all 0.3s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--fleet-shadow-hover);
+}
+
+.kpi-fleet {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.kpi-fleet .kpi-icon {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.kpi-fleet .kpi-value,
+.kpi-fleet .kpi-label {
+    color: white;
+}
+
+/* ============================================
+   FLEET LIST - Cards camions élégantes
+   ============================================ */
+
+.fleet-list {
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 20px;
+    background: #F8FAFC;
+    border-radius: 12px;
+}
+
+.fleet-list::-webkit-scrollbar {
+    width: 10px;
+}
+
+.fleet-list::-webkit-scrollbar-track {
+    background: #E2E8F0;
+    border-radius: 5px;
+}
+
+.fleet-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #2563EB, #1D4ED8);
+    border-radius: 5px;
+    border: 2px solid #E2E8F0;
+}
+
+.fleet-list::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #1D4ED8, #1E40AF);
+}
+
+.truck-card {
+    background: white;
+    border: 2px solid var(--fleet-border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: var(--fleet-shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.truck-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #10B981, #059669);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.truck-card:hover::before {
+    opacity: 1;
+}
+
+.truck-card:hover {
+    border-color: #2563EB;
+    box-shadow: var(--fleet-shadow-hover);
+    transform: translateX(4px);
+}
+
+.truck-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #F1F5F9;
+}
+
+.truck-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    color: var(--fleet-text-primary);
+    font-size: 1.15rem;
+    letter-spacing: 0.3px;
+}
+
+.truck-id i {
+    color: #2563EB;
+    font-size: 1.4rem;
+}
+
+.truck-type-badge {
+    padding: 8px 16px;
+    border-radius: 24px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: var(--fleet-shadow-sm);
+}
+
+.truck-type-electric {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: white;
+}
+
+.truck-type-diesel {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: white;
+}
+
+.truck-type-hybrid {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+    color: white;
+}
+
+.truck-status {
+    padding: 8px 16px;
+    border-radius: 24px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.truck-status.status-available {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 2px solid #10B981;
+}
+
+.truck-status.status-busy {
+    background: #DBEAFE;
+    color: #1E40AF;
+    border: 2px solid #3B82F6;
+}
+
+.truck-status.status-collecting {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 2px solid #F59E0B;
+}
+
+.truck-status.status-maintenance {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 2px solid #EF4444;
+}
+
+.truck-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.truck-metric {
+    background: #F8FAFC;
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px solid #E2E8F0;
+    transition: all 0.2s ease;
+}
+
+.truck-metric:hover {
+    border-color: #CBD5E1;
+    box-shadow: var(--fleet-shadow-sm);
+}
+
+.truck-metric-label {
+    font-size: 0.75rem;
+    color: var(--fleet-text-secondary);
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.truck-metric-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--fleet-text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.truck-metric-bar {
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.truck-metric-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.truck-metric-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.fill-critical {
+    background: linear-gradient(90deg, #EF4444, #DC2626);
+}
+
+.fill-warning {
+    background: linear-gradient(90deg, #F59E0B, #D97706);
+}
+
+.fill-good {
+    background: linear-gradient(90deg, #10B981, #059669);
+}
+
+/* ============================================
+   SELECTION CONTROLS - Interface moderne
+   ============================================ */
+
+.selection-controls {
+    padding: 24px;
+    background: white;
+}
+
+.control-group {
+    margin-bottom: 24px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--fleet-text-primary);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.threshold-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.threshold-btn {
+    padding: 14px;
+    background: white;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    color: var(--fleet-text-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.3px;
+}
+
+.threshold-btn:hover {
+    background: #F8FAFC;
+    border-color: #2563EB;
+    color: #2563EB;
+    transform: translateY(-2px);
+    box-shadow: var(--fleet-shadow-sm);
+}
+
+.threshold-btn.active {
+    background: linear-gradient(135deg, #10B981, #059669);
+    border-color: #10B981;
+    color: white;
+    box-shadow: var(--fleet-shadow-md);
+}
+
+.filter-select {
+    width: 100%;
+    padding: 14px 16px;
+    background: white;
+    border: 2px solid #E2E8F0;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--fleet-text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-select:hover {
+    border-color: #CBD5E1;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.selection-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+    padding: 24px;
+    background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+    border-radius: 16px;
+    border: 2px solid #10B981;
+    box-shadow: var(--fleet-shadow-sm);
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.summary-item i {
+    font-size: 2.2rem;
+    color: #10B981;
+}
+
+.summary-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--fleet-text-primary);
+    letter-spacing: -0.5px;
+}
+
+.summary-label {
+    font-size: 0.8rem;
+    color: var(--fleet-text-secondary);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.btn-optimize {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-weight: 800;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--fleet-shadow-md);
+    letter-spacing: 0.5px;
+}
+
+.btn-optimize:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--fleet-shadow-lg);
+}
+
+.btn-optimize:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================
+   MAP - Design épuré
+   ============================================ */
+
+.map-container-fleet {
+    height: 640px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.map-controls-top {
+    display: flex;
+    gap: 12px;
+}
+
+.control-btn {
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #E2E8F0;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--fleet-text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    letter-spacing: 0.3px;
+}
+
+.control-btn:hover {
+    background: white;
+    border-color: #2563EB;
+    color: #2563EB;
+    box-shadow: var(--fleet-shadow-sm);
+}
+
+.map-legend-fleet {
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    z-index: 1000;
+    box-shadow: var(--fleet-shadow-lg);
+    border: 2px solid #E2E8F0;
+}
+
+.map-legend-fleet .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--fleet-text-primary);
+    font-weight: 600;
+}
+
+.map-legend-fleet .legend-item:last-child {
+    margin-bottom: 0;
+}
+
+.map-legend-fleet .legend-marker {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   OPTIMIZATION CONTENT - Design clair
+   ============================================ */
+
+.optimization-content {
+    padding: 24px;
+    background: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--fleet-text-secondary);
+}
+
+.empty-state i {
+    font-size: 4.5rem;
+    margin-bottom: 24px;
+    color: #CBD5E1;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: var(--fleet-text-secondary);
+}
+
+.route-summary {
+    padding: 24px;
+    background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: var(--fleet-shadow-sm);
+    border: 2px solid #10B981;
+}
+
+.route-summary h4 {
+    margin: 0 0 20px 0;
+    font-size: 1.1rem;
+    color: var(--fleet-text-primary);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.route-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.route-stat {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: var(--fleet-shadow-sm);
+    border: 2px solid #E2E8F0;
+}
+
+.route-stat-label {
+    font-size: 0.75rem;
+    color: var(--fleet-text-secondary);
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.route-stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--fleet-text-primary);
+    letter-spacing: -0.5px;
+}
+
+.ai-explanation {
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    border: 2px solid #2563EB;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--fleet-shadow-sm);
+}
+
+.ai-explanation h4 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px 0;
+    font-size: 1rem;
+    color: var(--fleet-text-primary);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ai-explanation h4 i {
+    color: #2563EB;
+}
+
+.ai-explanation p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--fleet-text-primary);
+    margin: 12px 0;
+    font-weight: 500;
+}
+
+.ai-explanation strong {
+    color: #1D4ED8;
+    font-weight: 700;
+}
+
+/* ============================================
+   MODAL - Design professionnel
+   ============================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.75);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 750px;
+    max-height: 85vh;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    animation: modalFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid #E2E8F0;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 28px 32px;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    letter-spacing: 0.3px;
+}
+
+.modal-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 32px;
+    max-height: calc(85vh - 120px);
+    overflow-y: auto;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: #F8FAFC;
+    border-radius: 5px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #2563EB, #1D4ED8);
+    border-radius: 5px;
+    border: 2px solid #F8FAFC;
+}
+
+.truck-detail-section {
+    margin-bottom: 32px;
+    padding: 28px;
+    background: #F8FAFC;
+    border-radius: 16px;
+    border: 2px solid #E2E8F0;
+}
+
+.truck-detail-section:last-child {
+    margin-bottom: 0;
+}
+
+.truck-detail-section h4 {
+    margin: 0 0 24px 0;
+    font-size: 1.05rem;
+    color: var(--fleet-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.truck-detail-section h4 i {
+    color: #10B981;
+    font-size: 1.3rem;
+}
+
+.truck-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.truck-detail-item {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--fleet-shadow-sm);
+    border: 2px solid #E2E8F0;
+}
+
+.truck-detail-item label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--fleet-text-secondary);
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.truck-detail-item value {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--fleet-text-primary);
+    letter-spacing: -0.3px;
+}
+
+.truck-issues-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.truck-issue-item {
+    padding: 20px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    display: flex;
+    align-items: start;
+    gap: 18px;
+    box-shadow: var(--fleet-shadow-sm);
+}
+
+.truck-issue-item:last-child {
+    margin-bottom: 0;
+}
+
+.truck-issue-item i {
+    font-size: 1.6rem;
+    margin-top: 2px;
+}
+
+.issue-critical {
+    background: #FEE2E2;
+    border: 2px solid #EF4444;
+}
+
+.issue-critical i {
+    color: #EF4444;
+}
+
+.issue-warning {
+    background: #FEF3C7;
+    border: 2px solid #F59E0B;
+}
+
+.issue-warning i {
+    color: #F59E0B;
+}
+
+.issue-content {
+    flex: 1;
+}
+
+.issue-message {
+    font-size: 1rem;
+    color: var(--fleet-text-primary);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.issue-action {
+    font-size: 0.85rem;
+    color: var(--fleet-text-secondary);
+    font-weight: 600;
+}
+
+/* ============================================
+   BUTTONS - Actions
+   ============================================ */
+
+.route-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.route-actions button {
+    width: 100%;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.3px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    color: white;
+    border: none;
+    box-shadow: var(--fleet-shadow-md);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--fleet-shadow-lg);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--fleet-text-primary);
+    border: 2px solid #E2E8F0;
+}
+
+.btn-secondary:hover {
+    border-color: #2563EB;
+    color: #2563EB;
+    box-shadow: var(--fleet-shadow-sm);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1400px) {
+    .content-row {
+        grid-template-columns: 360px 1fr 380px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .content-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar-right-fleet {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .truck-metrics,
+    .route-stats,
+    .truck-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   LEAFLET MARKERS - Amélioration
+   ============================================ */
+
+.truck-marker-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 50%;
+    border: 4px solid;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.truck-marker-icon:hover {
+    transform: scale(1.15);
+}
+
+.truck-marker-icon.available {
+    border-color: #10B981;
+    color: #10B981;
+}
+
+.truck-marker-icon.busy {
+    border-color: #3B82F6;
+    color: #3B82F6;
+}
+
+.truck-marker-icon.collecting {
+    border-color: #F59E0B;
+    color: #F59E0B;
+}
+
+.truck-marker-icon.maintenance {
+    border-color: #EF4444;
+    color: #EF4444;
+}
+
+.depot-marker {
+    width: 56px;
+    height: 56px;
+    background: white;
+    border: 5px solid #2563EB;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563EB;
+    font-size: 1.8rem;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+}
+.btn-export-pdf {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+}
+
+.btn-export-pdf:hover {
+    background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-export-pdf:active {
+    transform: translateY(0);
+}
+
+.btn-export-pdf i {
+    font-size: 16px;
+}
